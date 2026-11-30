@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
+import jwt from "jsonwebtoken";
 import Trip from "../../backend/models/Trip.js";
-import { authenticate } from "../_utils/auth.js";
+
 let cachedConnection = null;
 
 async function connectDB() {
@@ -13,6 +14,33 @@ async function connectDB() {
   await cachedConnection;
 }
 
+function authenticate(req, res) {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    res.status(401).json({
+      message: "Please login first"
+    });
+    return null;
+  }
+
+  try {
+    const token = authHeader.split(" ")[1];
+
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET
+    );
+
+    return decoded.userId;
+  } catch {
+    res.status(401).json({
+      message: "Invalid or expired token"
+    });
+    return null;
+  }
+}
+
 export default async function handler(req, res) {
   try {
     const userId = authenticate(req, res);
@@ -22,8 +50,9 @@ export default async function handler(req, res) {
     await connectDB();
 
     if (req.method === "GET") {
-      const trips = await Trip.find({ user: userId })
-        .sort({ createdAt: -1 });
+      const trips = await Trip.find({
+        user: userId
+      }).sort({ createdAt: -1 });
 
       return res.status(200).json(trips);
     }
