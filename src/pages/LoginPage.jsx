@@ -20,8 +20,22 @@ function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await response.json();
+      
+      const responseText = await response.text();
 
+let data = {};
+
+try {
+  data = responseText ? JSON.parse(responseText) : {};
+} catch {
+  throw new Error(
+    `Server returned invalid response. Status: ${response.status}`
+  );
+}
+
+if (!response.ok) {
+  throw new Error(data.message || `Login failed. Status: ${response.status}`);
+}
       if (!response.ok) {
         throw new Error(data.message);
       }

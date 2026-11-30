@@ -9,7 +9,7 @@ import Services from "./pages/Services";
 import AboutPage from "./pages/AboutPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignPage";
-import "./App.css";
+import "./App.css?v=2";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
@@ -20,6 +20,7 @@ function ProtectedRoute({ children }) {
 function App() {
   return (
     <>
+      
       <Navbar />
 
       <Routes>
