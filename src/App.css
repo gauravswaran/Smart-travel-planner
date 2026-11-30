@@ -4443,3 +4443,18 @@ body {
     padding: 15px;
   }
 }
+/* Mobile bottom background fix */
+html {
+  background: #183a2e !important;
+  min-height: 100%;
+}
+
+body {
+  background: #183a2e !important;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  background: #183a2e;
+}
