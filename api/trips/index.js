@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 import Trip from "../../backend/models/Trip.js";
-import { authenticate } from "../_utils/Auth.js";
-
+import { authenticate } from "../_utils/auth.js";
 let cachedConnection = null;
 
 async function connectDB() {
